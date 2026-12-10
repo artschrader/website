@@ -1,0 +1,32 @@
+:root {
+  color-scheme: light;
+  --paper: #f5f2eb;
+  --ink: #252720;
+  --muted: #6f7067;
+  --olive: #6a704e;
+  --rust: #ac5b41;
+  --line: #dedbd2;
+  --serif: Georgia, 'Times New Roman', serif;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 87% 2%, rgb(222 217 201 / 25%), transparent 28rem),
+    var(--paper);
+  color: var(--ink);
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
