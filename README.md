@@ -11,11 +11,25 @@ npm start
 
 Open [http://localhost:4200](http://localhost:4200).
 
+## Run with Docker Compose
+
+Build and start the production container:
+
+```bash
+docker compose up --build -d
+```
+
+Open [http://localhost:8080](http://localhost:8080). Compose mounts `public/auth-config.json` into the container, so update its client ID without rebuilding the image. Stop the container with:
+
+```bash
+docker compose down
+```
+
 ## Enable Microsoft sign-in
 
 1. Register a single-page application in the [Microsoft Entra admin center](https://entra.microsoft.com/).
 2. Set supported account types to **Personal Microsoft accounts only**.
-3. Under **Authentication**, add the SPA redirect URI `http://localhost:4200`. Add the production site origin as a redirect URI when deploying.
+3. Under **Authentication**, add the SPA redirect URI for the address you use: `http://localhost:4200` for `npm start`, or `http://localhost:8080` for Docker Compose. Add the production site origin as a redirect URI when deploying.
 4. Put the app's **Application (client) ID** in `public/auth-config.json`:
 
    ```json
