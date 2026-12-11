@@ -7,7 +7,7 @@ services:
       - "8080:80"
     restart: unless-stopped
     networks:
-      - nginxproxymanager_defaault
+      - nginxproxymanager_default
 networks:
-  nginxproxymanager_defaault:
+  nginxproxymanager_default:
     external: true
