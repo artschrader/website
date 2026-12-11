@@ -23,45 +23,6 @@
           Get to know this space
           <span aria-hidden="true">-&gt;</span>
         </a>
-        <button
-          class="microsoft-button"
-          type="button"
-          [disabled]="!isReady() || !isConfigured() || isBusy()"
-          [attr.aria-busy]="isBusy()"
-          (click)="account() ? signOut() : signIn()"
-        >
-          @if (isBusy()) {
-            <span class="button-spinner" aria-hidden="true"></span>
-            Please wait
-          } @else if (account()) {
-            Sign out
-          } @else {
-            <svg aria-hidden="true" viewBox="0 0 21 21" class="microsoft-mark">
-              <path fill="#f25022" d="M1 1h9v9H1z" />
-              <path fill="#7fba00" d="M11 1h9v9h-9z" />
-              <path fill="#00a4ef" d="M1 11h9v9H1z" />
-              <path fill="#ffb900" d="M11 11h9v9h-9z" />
-            </svg>
-            Sign in with Microsoft
-          }
-        </button>
-      </div>
-
-      <div class="auth-status" aria-live="polite">
-        @if (account(); as signedInAccount) {
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>Signed in as {{ signedInAccount.name || signedInAccount.username }}</span>
-        } @else if (authError()) {
-          <span class="auth-error" role="alert">{{ authError() }}</span>
-        } @else if (!isReady()) {
-          <span class="status-muted">Preparing Microsoft sign-in...</span>
-        } @else if (!isConfigured()) {
-          <span class="status-muted">
-            Add your app client ID to <code>public/auth-config.json</code> to enable sign-in.
-          </span>
-        } @else {
-          <span class="status-muted">Your Microsoft account is only used to sign you in.</span>
-        }
       </div>
     </div>
 
