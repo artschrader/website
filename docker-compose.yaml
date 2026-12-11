@@ -6,3 +6,8 @@ services:
     ports:
       - "8080:80"
     restart: unless-stopped
+    networks:
+      - nginxproxymanager_defaault
+networks:
+  nginxproxymanager_defaault:
+    external: true
